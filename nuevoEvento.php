@@ -1,5 +1,5 @@
 <?php
-date_default_timezone_set("America/Buenos Aires");
+date_default_timezone_set("America/Buenos_Aires");
 setlocale(LC_ALL,"es_ES");
 //$hora = date("g:i:A");
 
