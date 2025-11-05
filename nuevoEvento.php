@@ -22,12 +22,18 @@ $InsertNuevoEvento = "INSERT INTO eventoscalendar(
       color_evento
       )
     VALUES (
-      '" .$evento. "',
-      '". $fecha_inicio."',
-      '" .$fecha_fin. "',
-      '" .$color_evento. "'
+      :evento,
+      :fecha_inicio,
+      :fecha_fin,
+      :color_evento
   )";
-$resultadoNuevoEvento = mysqli_query($con, $InsertNuevoEvento);
+$stmt = $con->prepare($InsertNuevoEvento);
+$stmt->execute([
+    ':evento' => $evento,
+    ':fecha_inicio' => $fecha_inicio,
+    ':fecha_fin' => $fecha_fin,
+    ':color_evento' => $color_evento
+]);
 
 header("Location:index.php?e=1");
 

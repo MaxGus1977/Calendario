@@ -13,10 +13,14 @@ $fecha_fin        = date('Y-m-d', strtotime($end));
 
 $UpdateProd = ("UPDATE eventoscalendar 
     SET 
-        fecha_inicio ='$fecha_inicio',
-        fecha_fin ='$fecha_fin'
-
-    WHERE id='".$idEvento."' ");
-$result = mysqli_query($con, $UpdateProd);
+        fecha_inicio = :fecha_inicio,
+        fecha_fin = :fecha_fin
+    WHERE id = :idEvento");
+$stmt = $con->prepare($UpdateProd);
+$stmt->execute([
+    ':fecha_inicio' => $fecha_inicio,
+    ':fecha_fin' => $fecha_fin,
+    ':idEvento' => $idEvento
+]);
 
 ?>

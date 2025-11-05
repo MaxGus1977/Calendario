@@ -17,12 +17,19 @@ $fecha_fin         = date('Y-m-d', ($fecha_fin1));
 $color_evento      = $_REQUEST['color_evento'];
 
 $UpdateProd = ("UPDATE eventoscalendar 
-    SET evento ='$evento',
-        fecha_inicio ='$fecha_inicio',
-        fecha_fin ='$fecha_fin',
-        color_evento ='$color_evento'
-    WHERE id='".$idEvento."' ");
-$result = mysqli_query($con, $UpdateProd);
+    SET evento = :evento,
+        fecha_inicio = :fecha_inicio,
+        fecha_fin = :fecha_fin,
+        color_evento = :color_evento
+    WHERE id = :idEvento");
+$stmt = $con->prepare($UpdateProd);
+$stmt->execute([
+    ':evento' => $evento,
+    ':fecha_inicio' => $fecha_inicio,
+    ':fecha_fin' => $fecha_fin,
+    ':color_evento' => $color_evento,
+    ':idEvento' => $idEvento
+]);
 
 header("Location:index.php?ea=1");
 ?>

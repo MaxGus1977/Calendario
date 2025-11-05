@@ -19,7 +19,7 @@
 include('config.php');
 
   $SqlEventos   = ("SELECT * FROM eventoscalendar");
-  $resulEventos = mysqli_query($con, $SqlEventos);
+  $resulEventos = $con->query($SqlEventos);
 
 ?>
 <div class="mt-5"></div>
@@ -91,7 +91,7 @@ $(document).ready(function() {
       
     events: [
       <?php
-       while($dataEvento = mysqli_fetch_array($resulEventos)){ ?>
+       while($dataEvento = $resulEventos->fetch(PDO::FETCH_ASSOC)){ ?>
           {
           _id: '<?php echo $dataEvento['id']; ?>',
           title: '<?php echo $dataEvento['evento']; ?>',
